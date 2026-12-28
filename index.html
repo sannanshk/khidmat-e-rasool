@@ -230,7 +230,7 @@ return h+'</div></div>'}
 
 function vDash(){const e=recent();
 if(!e)return `<div class="panel"><h3>Abhi koi event nahi hai</h3><p class="empty">${admin?'“Events” tab me pehla event banaiye.':'Admin jaldi hi naya event jodega.'}</p></div>`;
-return `<h2>${esc(e.name)} <span class="note">${fd(e.date)}</span></h2><p class="note">Sabse naye event ka hisaab. Purane events “Events” tab me hain.</p>${stats(col(e),spt(e),bal(e))}${lists(e,false)}${gal(e,false)}${admin?`<p class="noprint"><button class="b" onclick="pick('${e.id}','ev')">Is event me entry karein</button></p>`:''}`}
+return `<h2>${esc(e.name)} <span class="note">${fd(e.date)}</span></h2><p class="note">Sabse naye event ka hisaab. Purane events “Events” tab me hain.</p>${stats(col(e),spt(e),bal(e))}${lists(e,false)}${admin?`<p class="noprint"><button class="b" onclick="pick('${e.id}','ev')">Is event me entry karein</button></p>`:''}`}
 
 function vMem(){
 let h='';if(admin)h+=`<div class="panel"><h3>Naya member jodein</h3>${M()}<div class="row"><label>Naam<input id="mn" autocomplete="off"></label><label>Phone (optional)<input id="mp" inputmode="tel"></label><button class="b" onclick="addMember()">Member jodein</button></div></div>`;
@@ -241,7 +241,7 @@ S.members.forEach(m=>{h+=`<tr><td>${esc(m.name)}</td>${admin?`<td>${esc(m.phone)
 return h+'</tbody></table></div></div>'}
 
 function vEvents(){
-if(sel&&ev()){const e=ev();return `<p class="noprint"><button class="ghost" onclick="pick(null)">‹ Saare events</button></p><h2>${esc(e.name)} <span class="note">${fd(e.date)}</span></h2>${stats(col(e),spt(e),bal(e))}${M()}${lists(e,admin)}${gal(e,admin)}<p class="noprint">${dbtn('e'+e.id,`delE('${e.id}')`,'Is event ko hatao')}</p>`}
+if(sel&&ev()){const e=ev();return `<p class="noprint"><button class="ghost" onclick="pick(null)">‹ Saare events</button></p><h2>${esc(e.name)} <span class="note">${fd(e.date)}</span></h2>${stats(col(e),spt(e),bal(e))}${M()}${lists(e,admin)}<p class="noprint">${dbtn('e'+e.id,`delE('${e.id}')`,'Is event ko hatao')}</p>`}
 let h='';if(admin)h+=`<div class="panel"><h3>Naya event banayein</h3>${M()}<div class="row"><label>Event ka naam<input id="en" placeholder="Chatti Sharif" autocomplete="off"></label><label>Tareekh<input id="ed" type="date" value="${today()}"></label><button class="b" onclick="addEvent()">Event banayein</button></div></div>`;
 h+='<div class="panel"><h3>Saare events</h3>';
 if(!S.events.length)h+='<p class="empty">Abhi koi event nahi hai.</p>';
